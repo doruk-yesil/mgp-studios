@@ -2,26 +2,41 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const mail='<a href="mailto:mgpstudio.contact@gmail.com">mgpstudio.contact@gmail.com</a>';
-function layout(title,body,prefix='',description='MGP Studios uygulamaları için destek, gizlilik ve kullanım bilgileri.'){
-return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#101113"><title>${esc(title)} · MGP Studios</title><link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${prefix}styles.css"></head><body><div class="wrap"><header class="topbar"><a class="brand" href="${prefix}index.html" aria-label="MGP Studios ana sayfa"><span class="monogram" aria-hidden="true"><span>M</span><span>G</span><span>P</span></span><span>studios</span></a><a href="mailto:mgpstudio.contact@gmail.com">İletişim</a></header><main>${body}</main><footer><span>© 2026 Doruk Yeşil · MGP Studios</span>${mail}</footer><p class="meta">Bu sitede geliştirici tarafından analitik veya reklam çerezi kullanılmaz. Barındırma sağlayıcısı GitHub, güvenlik amacıyla ziyaretçi IP adreslerini kaydeder. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub gizlilik bildirimi</a></p></div></body></html>`;
-}
-const apps=[{id:'aramizda-kalsin',name:'Aramızda Kalsın',kind:'Sohbet ve kart oyunu',art:''},{id:'orbit-escape',name:'Orbit Escape',kind:'Uzay ve arcade',art:' orbit'}];
-fs.writeFileSync(path.join(root,'index.html'),layout('Uygulamalar',`<div class="intro"><p class="eyebrow">MGP Studios</p><h1>Uygulamalarımız</h1><p>Uygulamanı seç. Destek, gizlilik politikası ve kullanım bilgilerine ulaş.</p></div><div class="grid">${apps.map(a=>`<a class="app-card" href="apps/${a.id}/"><div class="art${a.art}"><img src="assets/${a.id}.png" alt="" width="136" height="136"></div><div class="card-body"><h2>${a.name}</h2><p>${a.kind}</p><div class="card-end"><span>Destek ve bilgiler</span><span aria-hidden="true">↗</span></div></div></a>`).join('')}</div>`));
-for(const app of apps){
- const folder=path.join(root,'apps',app.id);
- const head=`<a class="back" href="../../index.html">Tüm uygulamalar</a><div class="app-heading"><img src="../../assets/${app.id}.png" width="100" height="100" alt=""><div><h1>${app.name}</h1><p>${app.kind}</p></div></div>`;
- const ready=app.id==='aramizda-kalsin';
- fs.writeFileSync(path.join(folder,'index.html'),layout(app.name,head+`<div class="links"><a href="support.html"><span>Destek ve iletişim</span><span>Yardım al</span></a><a href="privacy.html"><span>Gizlilik politikası</span><span>${ready?'Verilerin nasıl işlendiği':'Hazırlanıyor'}</span></a>${ready?'<a href="terms.html"><span>Kullanım koşulları</span><span>Katılım ve oyun kuralları</span></a>':''}</div>`,'../../'));
- fs.writeFileSync(path.join(folder,'support.html'),layout(app.name+' — Destek',`<article class="article"><a class="back" href="./">${app.name}</a><h1>Destek ve iletişim</h1><p>${app.name} ile ilgili soruların ve gizlilik taleplerin için ${mail} adresine yazabilirsin.</p><h2>Hata bildirimi</h2><p>Cihaz modelini, işletim sistemi ve uygulama sürümünü, sorunu oluşturan adımları paylaşabilirsin. Ekran görüntülerindeki gerçek isimleri ve özel bilgileri kapat. Kimlik belgeni veya oyun içi itiraflarını göndermene gerek yok.</p>${ready?'<h2>Yerel kayıtları silme</h2><p>Ayarlar → Uygulama verilerini temizle seçeneği oyuncu ve ceza adlarını, oyun ilerlemesini ve ayarları temizler. Aile Dostu moduna dönülür.</p>':''}<p><a href="privacy.html">Gizlilik politikası</a></p></article>`,'../../'));
- if(ready){
- const data=JSON.parse(fs.readFileSync(path.join(folder,'content.json'),'utf8'));
- for(const [file,title,items] of [['privacy.html','Gizlilik politikası',data.privacySections],['terms.html','Kullanım koşulları',data.termsSections]]){
- fs.writeFileSync(path.join(folder,file),layout(app.name+' — '+title,`<article class="article"><a class="back" href="./">${app.name}</a><h1>${title}</h1><p class="meta">Son güncelleme: ${esc(data.policyDate)}<br>Geliştirici: ${esc(data.publisher.name)}</p>${items.map(s=>`<section><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></section>`).join('')}<p>${mail}</p></article>`,'../../'));
+const config=JSON.parse(fs.readFileSync(path.join(root,'site.config.json'),'utf8'));
+const locales=Object.fromEntries(config.languages.map(l=>[l.id,JSON.parse(fs.readFileSync(path.join(root,'locales',l.id+'.json'),'utf8'))]));
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function shape(value){if(Array.isArray(value))return value.map(shape);if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().map(k=>[k,shape(value[k])]));return typeof value;}
+for(const [lang,data] of Object.entries(locales)){if(JSON.stringify(shape(data))!==JSON.stringify(shape(locales.tr)))throw Error('Translation structure mismatch: '+lang);}
+const output=(lang,route)=>(lang==='tr'?'':lang+'/')+route;
+function relative(from,to){return path.posix.relative(path.posix.dirname(from),to)||'index.html';}
+function interpolate(text,values){return text.replace(/\{(\w+)\}/g,(_,key)=>{if(!(key in values))throw Error('Missing parameter: '+key);return values[key];});}
+for(const {id:lang} of config.languages){
+ const d=locales[lang];
+ const appData=id=>d.apps[id];
+ function layout(title,body,route){
+  const current=output(lang,route),url=target=>relative(current,target);
+  const languageNav=config.languages.map(l=>`<a href="${url(output(l.id,route))}" lang="${l.id}" hreflang="${l.id}" data-language="${l.id}" ${l.id===lang?'aria-current="true"':''} aria-label="${esc(l.label)}">${esc(l.short)}</a>`).join('');
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(d.site.description)}"><meta name="theme-color" content="#101113"><title>${esc(title)} · ${esc(config.brand)}</title>${config.languages.map(l=>`<link rel="alternate" hreflang="${l.id}" href="${url(output(l.id,route))}">`).join('')}<link rel="icon" href="${url('assets/favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="${url('styles.css')}"><script defer src="${url('language.js')}"></script></head><body><div class="wrap"><header class="topbar"><a class="brand" href="${url(output(lang,'index.html'))}" aria-label="${esc(d.site.homeLabel)}"><span class="monogram" aria-hidden="true"><span>M</span><span>G</span><span>P</span></span><span>${esc(config.brandSuffix)}</span></a><div class="header-actions"><nav class="language-switch" aria-label="${esc(d.site.language)}">${languageNav}</nav><a class="contact-link" href="mailto:${esc(config.email)}">${esc(d.site.contact)}</a></div></header><main>${body}</main><footer><span>${esc(d.site.copyright)}</span><a href="mailto:${esc(config.email)}">${esc(config.email)}</a></footer><p class="meta">${esc(d.site.hosting)} <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">${esc(d.site.hostingLink)}</a></p></div></body></html>`;
  }
- }else{
- fs.writeFileSync(path.join(folder,'privacy.html'),layout(app.name+' — Gizlilik',`<article class="article"><a class="back" href="./">${app.name}</a><h1>Gizlilik bilgileri</h1><div class="notice"><p>Orbit Escape’in yayın sürümüne ait gizlilik politikası hazırlanıyor. Bu sayfa henüz mağaza için tamamlanmış bir politika değildir.</p></div><p>Gizlilikle ilgili soruların için ${mail} adresine yazabilirsin.</p></article>`,'../../'));
+ function write(route,title,body){const dest=path.join(root,output(lang,route));fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,layout(title,body,route));}
+ const mail=`<a href="mailto:${esc(config.email)}">${esc(config.email)}</a>`;
+ const formatted=(text,app)=>interpolate(esc(text),{app:esc(app),email:mail});
+ write('index.html',d.home.title,`<div class="intro"><p class="eyebrow">${esc(config.brand)}</p><h1>${esc(d.home.heading)}</h1><p>${esc(d.home.description)}</p></div><div class="grid">${config.apps.map(a=>`<a class="app-card" href="apps/${a.id}/"><div class="art ${a.art}"><img src="${lang==='tr'?'':'../'}assets/${a.id}.png" alt="" width="136" height="136"></div><div class="card-body"><h2>${esc(appData(a.id).name)}</h2><p>${esc(appData(a.id).kind)}</p><div class="card-end"><span>${esc(d.home.cardLink)}</span><span aria-hidden="true">↗</span></div></div></a>`).join('')}</div>`);
+ for(const app of config.apps){
+  const a=appData(app.id),base='apps/'+app.id+'/';
+  const head=`<a class="back" href="../../index.html">${esc(d.navigation.allApps)}</a><div class="app-heading"><img src="${lang==='tr'?'../../':'../../../'}assets/${app.id}.png" width="100" height="100" alt=""><div><h1>${esc(a.name)}</h1><p>${esc(a.kind)}</p></div></div>`;
+  const link=(file,label,hint)=>`<a href="${file}"><span>${esc(label)}</span><span>${esc(hint)}</span></a>`;
+  write(base+'index.html',a.name,head+`<div class="links">${link('support.html',d.navigation.support,d.navigation.supportHint)}${link('privacy.html',d.navigation.privacy,app.policyReady?d.navigation.privacyHint:d.navigation.pending)}${app.policyReady?link('terms.html',d.navigation.terms,d.navigation.termsHint):''}</div>`);
+  const back=`<a class="back" href="./">${esc(a.name)}</a>`;
+  write(base+'support.html',a.name+' — '+d.support.title,`<article class="article">${back}<h1>${esc(d.support.heading)}</h1><p>${formatted(d.support.intro,a.name)}</p><h2>${esc(d.support.bugTitle)}</h2><p>${esc(d.support.bugText)}</p>${app.policyReady?`<h2>${esc(d.support.deleteTitle)}</h2><p>${esc(d.support.deleteText)}</p>`:''}<p><a href="privacy.html">${esc(d.navigation.privacy)}</a></p></article>`);
+  if(app.policyReady){
+   const policy=d.policies[app.id];
+   for(const [file,title,sections] of [['privacy.html',d.navigation.privacy,policy.privacySections],['terms.html',d.navigation.terms,policy.termsSections]]){
+    write(base+file,a.name+' — '+title,`<article class="article">${back}<h1>${esc(title)}</h1><p class="meta">${esc(interpolate(d.legal.updated,{date:policy.policyDate}))}<br>${esc(interpolate(d.legal.developer,{name:config.publisher}))}</p>${sections.map(s=>`<section><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></section>`).join('')}<p>${mail}</p></article>`);
+   }
+  }else{
+   write(base+'privacy.html',a.name+' — '+d.legal.pendingHeading,`<article class="article">${back}<h1>${esc(d.legal.pendingHeading)}</h1><div class="notice"><p>${formatted(d.legal.pendingText,a.name)}</p></div><p>${formatted(d.legal.contact,a.name)}</p></article>`);
+  }
  }
 }
-console.log('Site ve uygulama sayfaları oluşturuldu.');
+console.log('Türkçe ve İngilizce sayfalar dil JSON dosyalarından oluşturuldu.');

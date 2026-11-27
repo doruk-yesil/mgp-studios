@@ -1,0 +1,30 @@
+{
+  "brand": "MGP Studios",
+  "brandSuffix": "studios",
+  "email": "mgpstudio.contact@gmail.com",
+  "publisher": "Doruk Yeşil / MGP Studios",
+  "languages": [
+    {
+      "id": "tr",
+      "label": "Türkçe",
+      "short": "TR"
+    },
+    {
+      "id": "en",
+      "label": "English",
+      "short": "EN"
+    }
+  ],
+  "apps": [
+    {
+      "id": "aramizda-kalsin",
+      "art": "",
+      "policyReady": true
+    },
+    {
+      "id": "orbit-escape",
+      "art": "orbit",
+      "policyReady": false
+    }
+  ]
+}

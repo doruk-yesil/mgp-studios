@@ -1,0 +1,69 @@
+{
+  "site": {
+    "description": "Support, privacy policies and terms for MGP Studios apps.",
+    "homeLabel": "MGP Studios home",
+    "contact": "Contact",
+    "language": "Language",
+    "copyright": "© 2026 Doruk Yeşil · MGP Studios",
+    "hosting": "The developer does not use analytics or advertising cookies on this website. Your language preference is stored only in your browser. The hosting provider, GitHub, logs visitor IP addresses for security purposes.",
+    "hostingLink": "GitHub Privacy Statement"
+  },
+  "home": {
+    "title": "Apps",
+    "heading": "Our apps",
+    "description": "Choose your app to find support, its privacy policy and terms.",
+    "cardLink": "Support and information"
+  },
+  "navigation": {
+    "allApps": "All apps",
+    "support": "Support and contact",
+    "supportHint": "Get help",
+    "privacy": "Privacy policy",
+    "privacyHint": "How your data is handled",
+    "pending": "Coming soon",
+    "terms": "Terms of use",
+    "termsHint": "Participation and game rules"
+  },
+  "support": {
+    "title": "Support",
+    "heading": "Support and contact",
+    "intro": "For questions about {app} or privacy requests, email {email}.",
+    "bugTitle": "Report a problem",
+    "bugText": "You can share your device model, operating system and app version, and the steps that led to the problem. Hide real names and private information in screenshots. You do not need to send an identity document or your in-game confessions.",
+    "deleteTitle": "Delete local data",
+    "deleteText": "Settings → Clear app data removes player names, penalty texts, game progress and settings. The app returns to Family Friendly mode."
+  },
+  "legal": {
+    "updated": "Last updated: {date}",
+    "developer": "Developer: {name}",
+    "pendingHeading": "Privacy information",
+    "pendingText": "The privacy policy for the release version of {app} is being prepared. This page is not yet a completed policy for a store submission.",
+    "contact": "For privacy questions, email {email}."
+  },
+  "apps": {
+    "aramizda-kalsin": {"name": "Aramızda Kalsın", "kind": "Conversation and card game"},
+    "orbit-escape": {"name": "Orbit Escape", "kind": "Space arcade game"}
+  },
+  "policies": {
+    "aramizda-kalsin": {
+      "policyDate": "27 November 2026",
+      "privacySections": [
+        {"title": "Scope and contact", "text": "This policy describes the current release configuration of Aramızda Kalsın. The developer is Doruk Yeşil, operating under the MGP Studios name. For support and privacy requests, email mgpstudio.contact@gmail.com. Please do not send unnecessary identity documents, sensitive personal data, in-game confessions or other people's information."},
+        {"title": "Information kept on your device", "text": "Player names or nicknames, player order, the deck, progress, your small and large penalty texts and game settings are stored locally on your device. You do not need to use real names. We do not record your answers, confessions, voice or image."},
+        {"title": "Collection and sharing", "text": "No account is required to play. Answers and local game records are not sent to the developer. Development builds show test banners and optional test rewarded ads through the Google AdMob SDK. During an ad request, the advertising SDK may send device and connection information to Google. Ad requests are disabled in release builds; the required privacy choices and store disclosures will be completed before real ads are enabled. The operating system, app store and device backup services also have their own data processing terms."},
+        {"title": "Retention and deletion", "text": "Your game record stays on your device until you delete it. Clear app data in Settings removes player names, penalty texts, progress and settings, returns the app to Family Friendly mode and resets adult-content consent. Deleting backups separately depends on the backup service you use. The developer cannot remotely access records on your device."},
+        {"title": "Adult content and permissions", "text": "Mixed and Full Edgy content is only for participants aged 18 or older. The initial age response is remembered only on the device and is reset when you switch to Family Friendly mode. This age confirmation is not identity verification; this version does not collect identity documents or dates of birth. Camera, microphone, contacts and location permissions are not requested for gameplay."},
+        {"title": "Support correspondence and legal grounds", "text": "If you email us, your email address, any name you share and your message are processed to respond to your support request, resolve problems and, when necessary, handle legal requests. Depending on the request, the legal grounds are entering into or performing a contract under Article 5/2(c) of Türkiye's Personal Data Protection Law (KVKK), legal obligations under Article 5/2(ç), and establishing, exercising or protecting a right under Article 5/2(e). Correspondence is received through Google Gmail and may be processed on its infrastructure outside Türkiye. Support messages are not added to a marketing list or automatically matched with game records. As a rule, correspondence is retained for no more than 12 months after the request is closed; an ongoing dispute or mandatory legal retention requirement may justify keeping it only for the necessary period. Applicable requirements under KVKK Article 9 must separately be met for service-provider use and international transfers; this text alone does not constitute consent or a transfer safeguard."},
+        {"title": "Your rights and requests", "text": "Under KVKK Article 11, you have the right to learn whether your personal data is processed and request information if it is; learn the purpose of processing and whether data is used accordingly; learn about domestic or overseas recipients; request correction of incomplete or inaccurate data; request deletion or destruction when the conditions apply and notification of these actions to recipients; object to an adverse outcome arising solely from automated analysis; and seek compensation for damage caused by unlawful processing. You can send requests to mgpstudio.contact@gmail.com; statutory application procedures remain available. If identity verification is needed, only necessary information will be requested. Requests are answered as soon as possible and within 30 days at the latest. The developer cannot remotely view or delete local records on your device; you can clear them through the app settings."},
+        {"title": "Changes", "text": "If real ads, an online service or new data processing is enabled, this policy and the relevant store disclosures will be updated before release."}
+      ],
+      "termsSections": [
+        {"title": "Participation and consent", "text": "This is a conversation and party game. In Settings, in-game passes can be unlimited or limited per player. Each player's allowance is tracked separately. Participation is not mandatory even if a player runs out of passes; the game can be paused or ended. Do not pressure anyone who does not want to participate. Physical contact, showing private messages or disclosing private information is not required."},
+        {"title": "Your chosen penalty", "text": "Participants choose the small and large penalty texts together at the start of each game. The app displays the relevant text on cards; taking part in a penalty is not mandatory. Choose a safe, legal, contact-free penalty accepted by everyone. Do not ask for dangerous, degrading or non-consensual behavior. The text is stored only in the local game record on the device."},
+        {"title": "Breaks and timing", "text": "Pause or end the game whenever you want. A break reminder appears every eight cards. Card timers apply only to the speaking and gameplay tasks on the card; your chosen penalty is not timed."},
+        {"title": "Age and access", "text": "On first launch, the app asks whether all participants are aged 18 or older. Yes selects Mixed mode; No selects Family Friendly. Full Edgy can be enabled in Settings. If consent has not been given, another age declaration is requested before switching to an adult mode. General content mode does not unlock adult questions. This setting does not change the app's store age rating."},
+        {"title": "Responsibility and rights", "text": "Follow local rules and look after your safety when using the game. These terms do not remove your statutory rights or the developer's responsibilities under the law. The app does not provide medical or legal advice."}
+      ]
+    }
+  }
+}
