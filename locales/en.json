@@ -64,7 +64,7 @@
         },
         {
           "title": "Collection and sharing",
-          "text": "No account is required. Player names, answers, confessions, penalty texts and local game records are not sent to the developer or advertising service. The ad-supported release uses Google AdMob for standard banners and optional rewarded ads. Google and ad providers may process IP addresses and approximate location inferred from them, device/app identifiers, advertisements viewed or interacted with, and technical crash/performance information for advertising, aggregate measurement, security and service improvement. We request non-personalized ads, do not request iOS tracking permission and disable the publisher first-party personalization identifier. These settings do not mean the advertising service processes no data. Development builds use test ad units. Gameplay works offline; advertising and regional privacy services require internet access. Operating systems, app stores and backup services have their own terms."
+          "text": "Information is obtained through text you enter and store on the device, automatic requests made by the advertising SDK, and support emails you send us. No account is required. Player names, answers, confessions, penalty texts and local game records are not sent to the developer or advertising service. The ad-supported release uses Google AdMob for standard banners and optional rewarded ads. Google and ad providers may process IP addresses and approximate location inferred from them, device/app identifiers, advertisements viewed or interacted with, and technical crash/performance information for advertising, aggregate measurement, security and service improvement. We request non-personalized ads, do not request iOS tracking permission and disable the publisher first-party personalization identifier. These settings do not mean the advertising service processes no data. Development builds use test ad units. Gameplay works offline; advertising and regional privacy services require internet access. Operating systems, app stores and backup services have their own terms."
         },
         {
           "title": "Advertising, privacy choices and international transfers",
@@ -93,24 +93,36 @@
       ],
       "termsSections": [
         {
-          "title": "Participation and consent",
-          "text": "This is a conversation and party game. In Settings, in-game passes can be unlimited or limited per player. Each player's allowance is tracked separately. Participation is not mandatory even if a player runs out of passes; the game can be paused or ended. Do not pressure anyone who does not want to participate. Physical contact, showing private messages or disclosing private information is not required."
+          "title": "App and provider",
+          "text": "Aramızda Kalsın is a free conversation and party game for people playing together on one device, provided by Doruk Yeşil under the MGP Studios name. Contact: mgpstudio.contact@gmail.com. These terms describe use of the game. Privacy information and any required advertising privacy choices are separate. Tapping Continue on the information screen does not record consent to personal-data processing or acceptance of a contract."
         },
         {
-          "title": "Your chosen penalty",
-          "text": "Participants choose the small and large penalty texts together at the start of each game. The app displays the relevant text on cards; taking part in a penalty is not mandatory. Choose a safe, legal, contact-free penalty accepted by everyone. Do not ask for dangerous, degrading or non-consensual behavior. The text is stored only in the local game record on the device."
+          "title": "Age and content selection",
+          "text": "Follow the store age rating and applicable local age requirements. Mixed and Full Edgy modes may be used only when every participant is at least 18. On first launch, Yes selects Mixed and No selects Family Friendly; Full Edgy is available in Settings. Returning to Family Friendly resets the adult confirmation. An age declaration is not identity verification, and Family Friendly does not lower the store age rating."
         },
         {
-          "title": "Breaks and timing",
-          "text": "Pause or end the game whenever you want. A break reminder appears every eight cards. Card timers apply only to the speaking and gameplay tasks on the card; your chosen penalty is not timed."
+          "title": "Participation and gameplay",
+          "text": "Cards include conversation, voting, confessions, tasks, duels and temporary rules. The participants named on a card, or the group, play; participants apply the outcome. The app cannot detect physical votes, verify stories or determine whether a task was completed. Passes may be unlimited or limited per player. Running out of passes does not require watching an ad or completing a task: you may decline to participate, pause or end the game."
         },
         {
-          "title": "Age and access",
-          "text": "On first launch, the app asks whether all participants are aged 18 or older. Yes selects Mixed mode; No selects Family Friendly. Full Edgy can be enabled in Settings. If consent has not been given, another age declaration is requested before switching to an adult mode. General content mode does not unlock adult questions. This setting does not change the app's store age rating."
+          "title": "Participant-defined penalties",
+          "text": "Participants jointly choose the small and large penalty texts at the start of each game. The app displays the text on relevant cards; this is not advice or endorsement by the developer. Choose a safe, lawful option freely accepted by everyone. Do not require dangerous behavior, forced consumption, humiliation, non-consensual contact, showing private messages or disclosing private information. Anyone may decline a penalty. The texts remain in the local game record on the device."
         },
         {
-          "title": "Responsibility and rights",
-          "text": "Follow local rules and look after your safety when using the game. These terms do not remove your statutory rights or the developer's responsibilities under the law. The app does not provide medical or legal advice."
+          "title": "Ads and rewarded passes",
+          "text": "The app contains standard banner ads. Watching a rewarded ad for an extra pass is optional; in limited-pass games, eligible players are offered this once per game. A reward is granted only when the ad service reports that it was earned. Early closure, connection problems or unavailable ads may prevent a reward; there is no payment for this. Ad availability is not guaranteed. Advertised products and services belong to their respective providers; their terms apply when you follow their links. Required privacy choices are presented through the ad service."
+        },
+        {
+          "title": "Records and device use",
+          "text": "No account is required. Player names, penalty texts, settings and game progress are stored on the device. You may use nicknames. Clearing app data or uninstalling the app may remove records; device backups are managed through your operating system. Gameplay works offline; ads and external links require a connection. See Privacy and personal data for details."
+        },
+        {
+          "title": "Intellectual property and use",
+          "text": "You may use the app lawfully. Rights in the app remain with the respective rights holders; use does not transfer ownership of trademarks, logos, software or third-party content. Uses permitted by law remain available. Do not use the app unlawfully, harmfully or in violation of other people’s privacy or rights."
+        },
+        {
+          "title": "Updates, responsibility and statutory rights",
+          "text": "Game content and technical features may be updated. Material changes will be reflected in the relevant texts and, where necessary, announced in the app. Device, operating-system, connection or ad-provider interruptions may occur; report problems to the support address. These terms do not exclude or limit the developer’s statutory duties or liability, or consumers’ non-waivable rights. The app does not provide medical or legal advice. Mandatory applicable law and rights to apply to competent consumer dispute bodies, courts and administrative authorities remain unaffected."
         }
       ]
     }
