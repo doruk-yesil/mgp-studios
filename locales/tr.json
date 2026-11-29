@@ -55,7 +55,7 @@
       "privacySections": [
         {
           "title": "Kapsam ve iletişim",
-          "text": "Bu politika Aramızda Kalsın uygulamasının mevcut yayın yapılandırması içindir. Geliştirici Doruk Yeşil, MGP Studios adıyla faaliyet gösterir. Destek ve gizlilik talepleri için mgpstudio.contact@gmail.com adresine yazabilirsin. Gereksiz kimlik belgesi, özel nitelikli bilgi, oyun içi itiraf veya başka kişilerin bilgilerini göndermemeni rica ederiz."
+          "text": "Bu politika Aramızda Kalsın uygulamasının reklamlı 0.1.0 (3) sürümü için hazırlanmıştır; önceki 0.1.0 (2) sürümünde reklam istekleri kapalıdır. Geliştirici Doruk Yeşil, MGP Studios adıyla faaliyet gösterir. Destek ve gizlilik talepleri için mgpstudio.contact@gmail.com adresine yazabilirsin. Gereksiz kimlik belgesi, özel nitelikli bilgi, oyun içi itiraf veya başka kişilerin bilgilerini göndermemeni rica ederiz."
         },
         {
           "title": "Cihazında kalan bilgiler",
@@ -63,7 +63,11 @@
         },
         {
           "title": "Toplama ve paylaşım",
-          "text": "Oyun için hesap gerekmez; cevaplar ve yerel oyun kayıtları geliştiriciye gönderilmez. Geliştirme sürümünde Google AdMob SDK’sı ile test bannerları ve isteğe bağlı test ödüllü reklamlar gösterilir. Reklam SDK’sı reklam isteği sırasında cihaz ve bağlantı bilgilerini Google’a iletebilir. Yayın sürümünde reklam istekleri kapalıdır; gerçek reklamlar etkinleştirilmeden önce gerekli gizlilik seçimleri ve mağaza bildirimleri tamamlanacaktır. İşletim sistemi, uygulama mağazası ve cihaz yedekleme hizmetlerinin kendi veri işleme koşulları ayrıca geçerlidir."
+          "text": "Oyun için hesap gerekmez; oyuncu isimleri, cevaplar, itiraflar, ceza metinleri ve yerel oyun kayıtları geliştiriciye veya reklam hizmetine gönderilmez. Reklamlı sürüm Google AdMob ile standart banner ve isteğe bağlı ödüllü reklam sunar. Google ve reklam sağlayıcıları IP adresi ve buradan çıkarılan yaklaşık konum, cihaz/uygulama tanımlayıcıları, görüntülenen veya etkileşime girilen reklamlar ile teknik hata/performans bilgilerini reklam sunma, toplu ölçüm, güvenlik ve hizmeti geliştirme amacıyla işleyebilir. Kişiselleştirilmemiş reklam talep edilir; iOS reklam takip izni istenmez ve yayıncı birinci taraf kişiselleştirme kimliği kapalıdır. Bu ayarlar reklam hizmetinin hiç veri işlemediği anlamına gelmez. Geliştirme sürümleri gerçek reklam birimleri yerine test birimlerini kullanır. Oyun çevrimdışı oynanabilir; reklam ve bölgesel gizlilik hizmetleri internet gerektirir. İşletim sistemi, uygulama mağazası ve cihaz yedekleme hizmetlerinin kendi koşulları ayrıca geçerlidir."
+        },
+        {
+          "title": "Reklamlar, gizlilik seçimleri ve yurt dışı aktarım",
+          "text": "Banner reklamlar uygulamanın standart parçasıdır; uygulamada reklamları kapatan bir seçenek yoktur. Ödüllü reklamı yalnızca ek pas kazanmak isteyen uygun oyuncu başlatır. Bölgenin gerektirdiği durumlarda Google UMP gizlilik formu gösterilir ve Ayarlar’da Reklam gizlilik seçenekleri bağlantısı açılır. Bu seçimler reklam verisinin işlenmesini düzenler; tüm reklamları kaldıran bir abonelik veya uygulama tercihi değildir. Google’ın izin verdiği durumlarda kişiselleştirilmemiş veya sınırlı reklam sunulabilir. Gerekli gizlilik işlemleri tamamlanmadan veya Google reklam isteğine izin vermeden reklam başlatılmaz. Reklamla ek pas yalnızca reklam hizmeti tamamlanma ödülünü bildirirse ve oyuncunun oyun başına hakkı varsa verilir. Google hizmetleri yurt dışı altyapısında çalışabilir; veriler Google LLC ve talebi karşılayan reklam sağlayıcılarına iletilebilir. Veri türü ve bölgeye göre açık rıza veya geçerli diğer hukuki şartlar uygulanır; gerekli kullanıcı seçimleri aşılmaz. Google’ın veri kullanımı: https://policies.google.com/technologies/ads ; gizlilik politikası: https://policies.google.com/privacy . Saklama süreleri veri türüne ve Google’ın bu politikalardaki amaçlarına bağlıdır; geliştirici SDK verilerine sabit bir silinme süresi taahhüt etmez. Uygulanabilir KVKK madde 5 ve 9 şartlarının sağlanması ayrıca gereklidir; bu açıklama tek başına tüm yasal yükümlülüklerin yerine getirildiği anlamına gelmez."
         },
         {
           "title": "Saklama ve silme",
@@ -83,7 +87,7 @@
         },
         {
           "title": "Değişiklikler",
-          "text": "Gerçek reklamlar, çevrimiçi hizmet veya yeni veri işlemesi etkinleştirilirse politika ve ilgili mağaza bildirimleri yayın öncesinde güncellenecektir."
+          "text": "Reklam türleri, sağlayıcılar veya veri işleme uygulamaları değişirse bu politika ve ilgili mağaza bildirimleri güncellenir. Yetişkin içerik onayı reklam verisi için gerekli hukuki izinlerin yerine geçmez; Aile Dostu içerik seçimi de tek başına reklamların kapanmasına yol açmaz."
         }
       ],
       "termsSections": [
@@ -108,7 +112,7 @@
           "text": "Oyunu kullanırken yerel kurallara uy ve güvenliğini gözet. Bu metin, kanunen sahip olduğun hakları veya geliştiricinin kanundan doğan sorumluluklarını ortadan kaldırmaz. Uygulama tıbbi veya hukuki tavsiye sağlamaz."
         }
       ],
-      "policyDate": "27 Kasım 2026"
+      "policyDate": "29 Kasım 2026"
     }
   }
 }
